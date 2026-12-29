@@ -1,0 +1,59 @@
+
+&lt;!DOCTYPE html&gt;
+&lt;html lang="ar" dir="rtl"&gt;
+&lt;head&gt;
+&lt;meta charset="UTF-8"&gt;
+&lt;meta name="viewport" content="width=device-width,initial-scale=1"&gt;
+&lt;title&gt;إدارة الحسابات&lt;/title&gt;
+&lt;style&gt;
+body{font-family:Arial;background:#f3f5f8;margin:0;padding:20px;color:#17243a}
+main{max-width:600px;margin:auto}
+header{background:#17365d;color:white;padding:22px;border-radius:12px}
+section{background:white;padding:18px;margin-top:15px;border-radius:12px}
+input,button{box-sizing:border-box;width:100%;padding:12px;margin:6px 0;border-radius:8px;border:1px solid #ccc;font-size:16px}
+button{background:#1765b3;color:white;border:0}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;main&gt;
+&lt;header&gt;&lt;h2&gt;إدارة الحسابات&lt;/h2&gt;&lt;/header&gt;
+&lt;section&gt;
+&lt;h3&gt;الشركات&lt;/h3&gt;
+&lt;p&gt;شركة السعودية&lt;/p&gt;
+&lt;p&gt;شركة مصر&lt;/p&gt;
+&lt;/section&gt;
+&lt;section&gt;
+&lt;h3&gt;تسجيل حركة&lt;/h3&gt;
+&lt;input id="item" placeholder="اسم الصنف"&gt;
+&lt;input id="qty" type="number" placeholder="الكمية"&gt;
+&lt;input id="price" type="number" placeholder="سعر الوحدة"&gt;
+&lt;button onclick="add()"&gt;إضافة الحركة&lt;/button&gt;
+&lt;p id="result"&gt;&lt;/p&gt;
+&lt;/section&gt;
+&lt;section&gt;
+&lt;h3&gt;الحركات&lt;/h3&gt;
+&lt;div id="records"&gt;&lt;/div&gt;
+&lt;/section&gt;
+&lt;/main&gt;
+&lt;script&gt;
+const records=[];
+function add(){
+const name=document.getElementById('item').value.trim();
+const qty=Number(document.getElementById('qty').value);
+const price=Number(document.getElementById('price').value);
+if(!name||qty&lt;=0||!Number.isFinite(price)||price&lt;0){
+document.getElementById('result').textContent='راجع البيانات';
+return;
+}
+records.push({name,qty,price});
+document.getElementById('records').textContent='';
+records.forEach(x=>{
+const p=document.createElement('p');
+p.textContent=x.name+' — '+x.qty+' × '+x.price+' = '+(x.qty*x.price);
+document.getElementById('records').appendChild(p);
+});
+document.getElementById('result').textContent='تمت الإضافة';
+}
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
