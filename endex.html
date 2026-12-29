@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>إدارة الحسابات</title>
+<style>
+body{font-family:Arial;background:#f3f5f8;margin:0;padding:20px;color:#17243a}
+main{max-width:600px;margin:auto}
+header{background:#17365d;color:white;padding:22px;border-radius:12px}
+section{background:white;padding:18px;margin-top:15px;border-radius:12px}
+input,button{box-sizing:border-box;width:100%;padding:12px;margin:6px 0;border-radius:8px;border:1px solid #ccc;font-size:16px}
+button{background:#1765b3;color:white;border:0}
+</style>
+</head>
+<body>
+<main>
+<header><h2>إدارة الحسابات</h2></header>
+<section>
+<h3>الشركات</h3>
+<p>شركة السعودية</p>
+<p>شركة مصر</p>
+</section>
+<section>
+<h3>تسجيل حركة</h3>
+<input id="item" placeholder="اسم الصنف">
+<input id="qty" type="number" placeholder="الكمية">
+<input id="price" type="number" placeholder="سعر الوحدة">
+<button onclick="add()">إضافة الحركة</button>
+<p id="result"></p>
+</section>
+<section>
+<h3>الحركات</h3>
+<div id="records"></div>
+</section>
+</main>
+<script>
+const records=[];
+function add(){
+const name=document.getElementById('item').value.trim();
+const qty=Number(document.getElementById('qty').value);
+const price=Number(document.getElementById('price').value);
+if(!name||qty<=0||!Number.isFinite(price)||price<0){
+document.getElementById('result').textContent='راجع البيانات';
+return;
+}
+records.push({name,qty,price});
+document.getElementById('records').textContent='';
+records.forEach(x=>{
+const p=document.createElement('p');
+p.textContent=x.name+' — '+x.qty+' × '+x.price+' = '+(x.qty*x.price);
+document.getElementById('records').appendChild(p);
+});
+document.getElementById('result').textContent='تمت الإضافة';
+}
+</script>
+</body>
+</html>
